@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Telegram Mini App Demo</title>
+</head>
+<body>
+  <h2>Telegram Mini App Camera & Location Access</h2>
+  <button onclick="requestLocation()">Share Location</button>
+  <button onclick="startCamera()">Start Camera</button>
+  <br><br>
+  <video id="video" width="320" height="240" autoplay></video>
+
+  <script>
+    async function requestLocation() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            alert('Latitude: ' + position.coords.latitude + '\\nLongitude: ' + position.coords.longitude);
+          },
+          (error) => {
+            alert('Location permission denied or unavailable.');
+          }
+        );
+      } else {
+        alert('Geolocation is not supported by your browser.');
+      }
+    }
+
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        const video = document.getElementById('video');
+        video.srcObject = stream;
+      } catch (err) {
+        alert('Camera access denied or not available.');
+      }
+    }
+  </script>
+</body>
+</html>
